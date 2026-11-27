@@ -259,18 +259,6 @@ async init() {
 
 
         /*======================================
-        MENYIAPKAN SINKRONISASI
-        ======================================*/
-
-        Loading.update(
-            "Menyiapkan sinkronisasi data...",
-            "Memuat Aplikasi"
-        );
-
-        Sync.init();
-
-
-        /*======================================
         DOWNLOAD DATA USER UNTUK LOGIN
         ======================================*/
 
@@ -322,9 +310,9 @@ async init() {
                 result.success !== true
             ) {
 
-                console.warn(
-                    "Download bootstrap gagal:",
-                    result?.message
+                throw new Error(
+                    result?.message ||
+                    "Download bootstrap gagal."
                 );
 
             }
@@ -357,23 +345,38 @@ async init() {
                     syncResult.success !== true
                 ) {
 
-                    console.warn(
-                        "Incoming sync gagal:",
-                        syncResult?.message
+                    throw new Error(
+                        syncResult?.message ||
+                        "Incoming sync gagal."
                     );
 
                 }
 
             } else {
 
-                console.warn(
+                throw new Error(
                     "IncomingSync tidak tersedia. " +
-                    "Data lokal tetap digunakan."
+                    "Outgoing Sync tidak dijalankan."
                 );
 
             }
 
         }
+
+
+        /*======================================
+        MENYIAPKAN OUTGOING SYNC
+
+        Hanya dijalankan setelah bootstrap awal
+        atau Incoming Sync berhasil.
+        ======================================*/
+
+        Loading.update(
+            "Menyiapkan sinkronisasi data...",
+            "Memuat Aplikasi"
+        );
+
+        Sync.init();
 
 
         /*======================================
