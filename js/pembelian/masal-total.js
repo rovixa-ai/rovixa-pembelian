@@ -30,10 +30,39 @@ Object.assign(PembelianMassal, {
             "massal-grand-total"
         );
 
+        const total = this.getTotal();
+
         if (totalElement) {
 
             totalElement.textContent =
-                this.formatRupiah(this.getTotal());
+                this.formatRupiah(total);
+        }
+
+        const nominalInput = document.getElementById(
+            "massal-nominal"
+        );
+
+        const nominal = Number(
+            nominalInput?.value || 0
+        );
+
+        const hutangElement = document.getElementById(
+            "massal-hutang"
+        );
+
+        if (hutangElement) {
+
+            const hutang = Math.max(
+                0,
+                total - (
+                    Number.isFinite(nominal)
+                        ? nominal
+                        : 0
+                )
+            );
+
+            hutangElement.textContent =
+                this.formatRupiah(hutang);
         }
 
         document.querySelectorAll(
