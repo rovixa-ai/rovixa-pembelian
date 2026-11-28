@@ -184,6 +184,14 @@ const PembelianMassalRender = {
                             </strong>
                         </div>
 
+                        <div class="pembelian-massal-summary">
+                            <span>Sisa Hutang</span>
+
+                            <strong id="massal-hutang">
+                                Rp 0
+                            </strong>
+                        </div>
+
                         <div class="pembelian-massal-footer-actions">
 
                             <button
