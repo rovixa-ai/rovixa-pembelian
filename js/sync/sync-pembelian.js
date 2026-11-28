@@ -653,7 +653,7 @@ const pembelian = {
                 transaksiId: transactionId,
                 metode: payment.metode || "Cash",
                 nominal: Number(payment.nominal || 0),
-                kembalian: Number(payment.kembalian || 0)
+                hutang: Number(payment.hutang || 0)
             };
 
             await DB.put(
