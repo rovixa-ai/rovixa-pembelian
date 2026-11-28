@@ -204,9 +204,11 @@ const LaporanPembelianMobileRender = {
                                     <strong id="laporanPembelianTransfer">Rp 0</strong>
                                 </div>
 
-                                <div class="laporan-summary-item">
+                                <div class="laporan-summary-item laporan-payment-summary-item">
                                     <span>Total Payment</span>
                                     <strong id="laporanPembelianTotalPayment">Rp 0</strong>
+                                    <span class="laporan-hutang-label">Hutang</span>
+                                    <strong id="laporanPembelianTotalHutang" class="laporan-hutang-value">Rp 0</strong>
                                 </div>
 
                             </div>
