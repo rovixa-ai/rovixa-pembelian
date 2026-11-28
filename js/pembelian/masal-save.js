@@ -209,17 +209,19 @@ Object.assign(PembelianMassal, {
             return;
         }
 
-        if (!Number.isFinite(nominal) || nominal < 0) {
-            Dialog.error("Nominal pembayaran tidak valid.");
+        if (!Number.isFinite(nominal) || nominal <= 0) {
+            Dialog.error("Nominal pembayaran harus lebih besar dari Rp0.");
             return;
         }
 
-        if (nominal !== total) {
+        if (nominal > total) {
             Dialog.error(
-                "Nominal pembayaran harus sama dengan total pembelian."
+                "Nominal pembayaran tidak boleh melebihi total pembelian."
             );
             return;
         }
+
+        const hutang = total - nominal;
 
         /* ======================================
            STATUS EDIT
@@ -474,11 +476,18 @@ Object.assign(PembelianMassal, {
                     String(metode || "").trim()
             ) || {};
 
+            // Kolom lama kembalian tidak lagi digunakan.
+            const {
+                kembalian: legacyKembalian,
+                ...oldPaymentFields
+            } = oldPayment;
+
             const payments = [
                 {
-                    ...oldPayment,
+                    ...oldPaymentFields,
                     metode,
-                    nominal
+                    nominal,
+                    hutang
                 }
             ];
 
@@ -881,8 +890,8 @@ Object.assign(PembelianMassal, {
 
                             nominal: Number(payment.nominal),
 
-                            kembalian: Number(
-                                payment.kembalian || 0
+                            hutang: Number(
+                                payment.hutang || 0
                             )
                         }
                     );
