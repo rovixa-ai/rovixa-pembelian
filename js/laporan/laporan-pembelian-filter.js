@@ -161,8 +161,8 @@ Object.assign(LaporanPembelian, {
                     nominal:
                         Number(payment.nominal) || 0,
 
-                    kembalian:
-                        Number(payment.kembalian) || 0
+                    hutang:
+                        Number(payment.hutang) || 0
 
                 };
 
@@ -314,8 +314,8 @@ Object.assign(LaporanPembelian, {
                                     nominal:
                                         Number(payment.nominal) || 0,
 
-                                    kembalian:
-                                        Number(payment.kembalian) || 0
+                                    hutang:
+                                        Number(payment.hutang) || 0
 
                                 }));
 
