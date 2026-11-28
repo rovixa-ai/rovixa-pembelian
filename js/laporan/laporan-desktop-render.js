@@ -227,6 +227,7 @@ const LaporanPembelianDesktopRender = {
                                             <th>Subtotal</th>
                                             <th>Disc</th>
                                             <th>Total</th>
+                                            <th>Hutang</th>
                                             <th>Status</th>
                                             <th>Aksi</th>
                                         </tr>
