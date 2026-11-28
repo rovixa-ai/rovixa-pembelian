@@ -274,7 +274,7 @@ Object.assign(PembelianMassal, {
 
                 nominal: Number(payment.nominal) || 0,
 
-                kembalian: 0
+                hutang: Number(payment.hutang) || 0
             });
         }
     }
