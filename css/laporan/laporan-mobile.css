@@ -696,4 +696,11 @@
         font-weight: 800;
     }
 
+    .laporan-pembelian-modal .laporan-table tbody td.laporan-hutang-cell {
+        color: #dc2626;
+        font-weight: 800;
+        text-align: right;
+        font-variant-numeric: tabular-nums;
+    }
+
 }
