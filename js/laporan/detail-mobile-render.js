@@ -201,7 +201,7 @@ const LaporanPembelianDetailMobileRender = {
                                     <th>No</th>
                                     <th>Metode</th>
                                     <th>Nominal</th>
-                                    <th>Kembalian</th>
+                                    <th>Hutang</th>
                                 </tr>
                             </thead>
 
@@ -223,7 +223,7 @@ const LaporanPembelianDetailMobileRender = {
                                                 </td>
 
                                                 <td>
-                                                    ${report.money(payment.kembalian)}
+                                                    ${report.money(payment.hutang)}
                                                 </td>
                                             </tr>
 
