@@ -693,4 +693,15 @@
 
     }
 
+    .laporan-pembelian-modal .laporan-payment-summary-item .laporan-hutang-label {
+        margin-top: 3px;
+        color: #b91c1c;
+    }
+
+    .laporan-pembelian-modal .laporan-payment-summary-item .laporan-hutang-value {
+        color: #dc2626;
+        font-size: 15px;
+        font-weight: 800;
+    }
+
 }
