@@ -131,6 +131,7 @@ Object.assign(PembelianMassal, {
 
                 if (nominal) {
                     nominal.value = String(this.getTotal());
+                    this.updateTotal();
                 }
 
                 return;
@@ -252,6 +253,11 @@ Object.assign(PembelianMassal, {
                 target instanceof HTMLInputElement ||
                 target instanceof HTMLSelectElement
             )) {
+                return;
+            }
+
+            if (target.id === "massal-nominal") {
+                this.updateTotal();
                 return;
             }
 
