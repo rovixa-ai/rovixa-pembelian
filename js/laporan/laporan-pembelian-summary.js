@@ -57,6 +57,11 @@ Object.assign(LaporanPembelian, {
             "Rp 0"
         );
 
+        this.setText(
+            "laporanPembelianTotalHutang",
+            "Rp 0"
+        );
+
     },
 
 
@@ -138,6 +143,13 @@ Object.assign(LaporanPembelian, {
             "laporanPembelianTotalPayment",
             this.money(
                 summary.totalPayment || 0
+            )
+        );
+
+        this.setText(
+            "laporanPembelianTotalHutang",
+            this.money(
+                summary.totalHutang || 0
             )
         );
 
