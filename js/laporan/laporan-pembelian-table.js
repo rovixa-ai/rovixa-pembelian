@@ -26,7 +26,7 @@ Object.assign(LaporanPembelian, {
             tbody.innerHTML = `
                 <tr>
                     <td
-                        colspan="9"
+                        colspan="10"
                         class="laporan-empty"
                     >
                         Tidak ada transaksi.
@@ -61,6 +61,14 @@ Object.assign(LaporanPembelian, {
                         hasilWaktu
                             ? hasilWaktu[1]
                             : "-";
+
+                    const hutang =
+                        (Array.isArray(row.payments) ? row.payments : [])
+                            .reduce(
+                                (total, payment) =>
+                                    total + (Number(payment.hutang) || 0),
+                                0
+                            );
 
                     return `
 
@@ -114,6 +122,10 @@ Object.assign(LaporanPembelian, {
                                         row.total
                                     )}
                                 </strong>
+                            </td>
+
+                            <td class="laporan-hutang-cell">
+                                ${this.money(hutang)}
                             </td>
 
                             <td>
