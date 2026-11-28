@@ -526,6 +526,7 @@ Object.assign(LaporanPembelian, {
             let kartu = 0;
 
             let totalPayment = 0;
+            let totalHutang = 0;
 
             transactions.forEach(row => {
 
@@ -553,6 +554,7 @@ Object.assign(LaporanPembelian, {
                         Number(payment.nominal) || 0;
 
                     totalPayment += nominal;
+                    totalHutang += Number(payment.hutang) || 0;
 
                     const metode =
                         String(
@@ -619,7 +621,9 @@ Object.assign(LaporanPembelian, {
 
                     kartu,
 
-                    totalPayment
+                    totalPayment,
+
+                    totalHutang
 
                 }
 
