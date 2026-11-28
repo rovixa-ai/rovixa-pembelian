@@ -255,6 +255,16 @@ const PembelianMassalMobileRender = {
 
                         </div>
 
+                        <div class="pembelian-massal-mobile-summary">
+
+                            <span>Sisa Hutang</span>
+
+                            <strong id="massal-hutang">
+                                Rp 0
+                            </strong>
+
+                        </div>
+
                         <div class="pembelian-massal-mobile-footer-actions">
 
                             <button
